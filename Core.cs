@@ -15,7 +15,6 @@ namespace LimitlessVelocity
 {
     public class Core : MelonMod
     {
-        //public static float playerSpeedMultiplier = 1f;
         public static float vehicleSpeedMultiplier = 2f;
         public static bool isEnabled;
         private static bool _preferencesSetup = false;
@@ -28,8 +27,6 @@ namespace LimitlessVelocity
         public static Page mainPage;
         public static BoolElement enabledElement;
         public static FloatElement strengthElement;
-        public static string bundlePath;
-        public static AssetBundle bundle;
         public override void OnInitializeMelon()
         {
             LoggerInstance.Msg("LimitlessVelocity Initialized.");
@@ -102,18 +99,6 @@ namespace LimitlessVelocity
                 Message = "Preferences have been reset."
             });
         }
-
-
-        // old idea
-        //[HarmonyPatch(typeof(Il2CppSLZ.VRMK.Avatar), "ComputeBaseStats")]
-        //public static class AvatarComputeStatChange
-        //{
-        //    public static void Postfix(Il2CppSLZ.VRMK.Avatar __instance)
-        //    {
-        //        __instance._speed = __instance._speed * Core.playerSpeedMultiplier;
-        //        Melon<Core>.Logger.Msg("Overloaded player speed.");
-        //    }
-        //}
 
         [HarmonyPatch(typeof(Atv), "Start")]
 
